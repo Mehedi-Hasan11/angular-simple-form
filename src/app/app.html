@@ -1,0 +1,632 @@
+
+
+
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .photo-upload {
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 80px;
+            height: 80px;
+            border: 2px dashed rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .photo-upload:hover {
+            border-color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #4a5568;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #e53e3e;
+            margin-left: 2px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input::placeholder {
+            color: #a0aec0;
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon input {
+            padding-right: 45px;
+        }
+
+        .input-icon::after {
+            content: '👤';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        .input-icon.email::after {
+            content: '✉️';
+        }
+
+        .input-icon.phone::after {
+            content: '📞';
+        }
+
+        .input-icon.bank::after {
+            content: '🏦';
+        }
+
+        .input-icon.linkedin::after {
+            content: '💼';
+        }
+
+        .input-icon.facebook::after {
+            content: '📘';
+        }
+
+        .input-icon.education::after {
+            content: '🎓';
+        }
+
+        .input-icon.skills::after {
+            content: '⚡';
+        }
+
+        .buttons {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 15px;
+            justify-content: flex-start;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #4a5568;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #2d3748;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 16px 40px;
+            font-size: 16px;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(72, 187, 120, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .basic-info {
+            color: #48bb78;
+        }
+
+        .family-info {
+            color: #48bb78;
+        }
+
+        .account-info {
+            color: #48bb78;
+        }
+
+        .contact-info {
+            color: #48bb78;
+        }
+
+        .nominee-info {
+            color: #48bb78;
+        }
+
+        @media (max-width: 1024px) {
+            .form-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .form-content {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .photo-upload {
+                position: static;
+                transform: none;
+                margin: 0 auto 15px;
+            }
+        }
+    </style>
+
+<main class="main">
+  <div class="container">
+        <div class="header">
+            <div class="photo-upload">
+                <div>📸</div>
+                <div>Click to upload personal image</div>
+            </div>
+            <h1>Employee Bio Data</h1>
+        </div>
+        
+        <form class="form-content">
+            <!-- Left Column -->
+            <div class="left-column">
+                <div class="section">
+                    <div class="form-group">
+                        <label for="name-english">Name(English): <span class="required">*</span></label>
+                        <div class="input-icon">
+                            <input type="text" id="name-english" placeholder="Employee Name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dob">Date of Birth: <span class="required">*</span></label>
+                            <input type="date" id="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender:</label>
+                            <select id="gender">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="blood-group">Blood Group:</label>
+                        <select id="blood-group">
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qualification">Last Qualification: <span class="required">*</span></label>
+                        <div class="input-icon education">
+                            <input type="text" id="qualification" placeholder="Educational Qualification" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skills">Key Skills:</label>
+                        <div class="input-icon skills">
+                            <textarea id="skills" placeholder="Key Skills"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <div class="input-icon email">
+                            <input type="email" id="email" placeholder="Email">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="marital-status">Marital Status: <span class="required">*</span></label>
+                            <select id="marital-status" required>
+                                <option value="single">Single</option>
+                                <option value="married">Married</option>
+                                <option value="divorced">Divorced</option>
+                                <option value="widowed">Widowed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="father-name">Father's Name: <span class="required">*</span></label>
+                            <input type="text" id="father-name" placeholder="Father's Name" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bank-name">Bank Name:</label>
+                            <div class="input-icon bank">
+                                <input type="text" id="bank-name" placeholder="Bank Name">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="account-number">Account Number:</label>
+                            <input type="text" id="account-number" placeholder="Bank Account">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reference">Reference:</label>
+                            <input type="text" id="reference" placeholder="Reference Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="ref-phone">Phone Number:</label>
+                            <div class="input-icon phone">
+                                <input type="tel" id="ref-phone" placeholder="Reference No">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="form-group">
+                        <label for="present-address">Present Address:</label>
+                        <textarea id="present-address" placeholder="Present Address"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="district">District: <span class="required">*</span></label>
+                        <select id="district" required>
+                            <option value="">Select District</option>
+                            <option value="dhaka">Dhaka</option>
+                            <option value="chittagong">Chittagong</option>
+                            <option value="sylhet">Sylhet</option>
+                            <option value="rajshahi">Rajshahi</option>
+                            <option value="khulna">Khulna</option>
+                            <option value="barisal">Barisal</option>
+                            <option value="rangpur">Rangpur</option>
+                            <option value="mymensingh">Mymensingh</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+                <div class="section">
+                    <h3 class="section-title basic-info">Basic Info:</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name-bangla">Name (Bangla):</label>
+                            <div class="input-icon">
+                                <input type="text" id="name-bangla" placeholder="Employee Bangla Name">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age: <span class="required">*</span></label>
+                            <input type="number" id="age" placeholder="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="religion">Religion:</label>
+                            <select id="religion">
+                                <option value="islam">Islam</option>
+                                <option value="hinduism">Hinduism</option>
+                                <option value="christianity">Christianity</option>
+                                <option value="buddhism">Buddhism</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number: <span class="required">*</span></label>
+                            <div class="input-icon phone">
+                                <input type="tel" id="phone" placeholder="Mobile No" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="official-number">Official Number:</label>
+                            <div class="input-icon phone">
+                                <input type="tel" id="official-number" placeholder="Official No">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="last-job">Last Job Place:</label>
+                            <input type="text" id="last-job" placeholder="Last Job Place">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="linkedin">LinkedIn:</label>
+                            <div class="input-icon linkedin">
+                                <input type="text" id="linkedin" placeholder="LinkedIn">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="facebook">Facebook:</label>
+                            <div class="input-icon facebook">
+                                <input type="text" id="facebook" placeholder="Facebook Id">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nid">NID No: <span class="required">*</span></label>
+                        <input type="text" id="nid" placeholder="National Id" required>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title family-info">Family Info:</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="guardian-type">Guardian Type: <span class="required">*</span></label>
+                            <select id="guardian-type" required>
+                                <option value="father">Father</option>
+                                <option value="mother">Mother</option>
+                                <option value="spouse">Spouse</option>
+                                <option value="guardian">Guardian</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="father-contact">Father's Contact: <span class="required">*</span></label>
+                            <div class="input-icon phone">
+                                <input type="tel" id="father-contact" placeholder="Mobile No" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title account-info">Account Info:</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="branch-name">Branch Name:</label>
+                            <input type="text" id="branch-name" placeholder="Branch Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="tin">TIN No:</label>
+                            <input type="text" id="tin" placeholder="Tin Number">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title contact-info">Contact Info:</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="public-rep">Public Representative:</label>
+                            <input type="text" id="public-rep" placeholder="Representative Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-phone">Phone Number:</label>
+                            <div class="input-icon phone">
+                                <input type="tel" id="contact-phone" placeholder="Mobile No">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="permanent-address">Permanent Address:</label>
+                        <textarea id="permanent-address" placeholder="Permanent Address"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="police-station">Police Station:</label>
+                            <input type="text" id="police-station" placeholder="Thana Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="postal-code">Postal Code:</label>
+                            <input type="text" id="postal-code" placeholder="Postal Code">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title nominee-info">Nominee Info:</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nominee-name">Name: <span class="required">*</span></label>
+                            <input type="text" id="nominee-name" placeholder="Nominee Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="relationship">Relationship:</label>
+                            <input type="text" id="relationship" placeholder="Nominee Relationship">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nominee-mobile">Mobile Number: <span class="required">*</span></label>
+                            <div class="input-icon phone">
+                                <input type="tel" id="nominee-mobile" placeholder="Mobile No" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="nominee-nid">Nid: <span class="required">*</span></label>
+                            <input type="text" id="nominee-nid" placeholder="Nid Number" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button type="button" class="btn btn-secondary">
+                    📎 File Attachment Personal
+                </button>
+                <button type="button" class="btn btn-secondary">
+                    📎 File Attachment Nominee
+                </button>
+                <button type="submit" class="btn btn-success">
+                    ✅ Save
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+
+
+
+<router-outlet />
